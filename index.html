@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="same-origin">
+<title>视频素材库</title>
+<link rel="stylesheet" href="/visual-motion-library/style.css">
+<link rel="stylesheet" href="/visual-motion-library/library.css?v=video-filters-1">
+<link rel="stylesheet" href="/visual-motion-library/font-library.css?v=1">
+<link rel="stylesheet" href="/visual-motion-library/bgm-library.css?v=single-line-2">
+<link rel="stylesheet" href="/visual-motion-library/fredtalk-library.css?v=3">
+<script type="module" src="/visual-motion-library/app.js?v=video-filters-1"></script>
+<style>.public-library-note{margin:0 0 12px;color:var(--muted,#53555b);font-size:.85rem} #capture[hidden],.delete-card,.font-delete{display:none!important}</style>
+</head>
+<body><div class="page">
+<header class="topbar">
+<a class="brand" href="#">视频素材库</a>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span class="visually-hidden">搜索素材</span><input id="search" type="search" placeholder="搜术语、画面效果或笔记"></label>
+<a class="pill" href="/visual-motion-library/studio/">动效工作台</a>
+<button hidden type="button" id="capture"></button>
+</header>
+<p class="public-library-note">公开浏览版 · 第三方案例通过原站或官方播放器观看。收藏和草稿保存在当前浏览器。</p>
+<main id="library">
+<h1 class="visually-hidden">视频素材库</h1>
+<div class="filters"><nav class="chips" id="tabs" aria-label="素材库"></nav><nav class="segmented" id="types" aria-label="分类"></nav></div>
+<div class="video-filters" id="video-filters" hidden>
+  <label for="video-duration">时长 <select id="video-duration">
+    <option value="long">4 秒及以上</option>
+    <option value="short">不足 4 秒</option>
+    <option value="all">全部时长</option>
+  </select></label>
+  <div class="video-tag-filter">
+    <span id="video-tag-label">素材标签</span>
+    <div class="segmented" role="group" aria-labelledby="video-tag-label">
+      <button type="button" aria-pressed="true" data-action="video-tag" data-id="">全部标签</button>
+      <button type="button" aria-pressed="false" data-action="video-tag" data-id="图解">图解</button>
+      <button type="button" aria-pressed="false" data-action="video-tag" data-id="转场">转场</button>
+      <button type="button" aria-pressed="false" data-action="video-tag" data-id="界面">界面</button>
+      <button type="button" aria-pressed="false" data-action="video-tag" data-id="产品展示">产品展示</button>
+    </div>
+  </div>
+</div>
+<div class="font-tools" id="font-tools" hidden><nav class="segmented" id="font-languages" aria-label="字体语言"></nav><label>风格 <select id="font-style"></select></label></div>
+<details class="asset-fold" id="font-typography" hidden><summary>字体与字阶</summary><div id="font-typography-content"></div></details>
+<div class="results-bar"><span id="count" role="status"></span><label id="orientation-filter" hidden>画幅 <select id="orientation"><option value="">全部画幅</option><option value="landscape">横屏</option><option value="portrait">竖屏</option><option value="square">方形</option><option value="unknown">画幅未识别</option></select></label><label id="source-filter" hidden>来源 <select id="source"><option value="">全部</option><option>LetzAI</option><option>Motion Prompt</option></select></label></div>
+<a class="pill" id="fredtalk-reuse-download" download hidden>下载复用代码库</a>
+<div id="cards" class="grid video-grid"></div>
+<p id="empty" class="state compact" hidden>没有找到素材。</p>
+<button type="button" class="pill" id="more" hidden>加载更多</button>
+</main>
+<main id="detail" hidden></main>
+<dialog id="video-viewer" aria-labelledby="video-viewer-title">
+<div class="viewer-heading"><h2 id="video-viewer-title"></h2><div id="viewer-actions" class="actions"></div><button type="button" class="pill" data-close autofocus>关闭</button></div>
+<div id="viewer-media"></div>
+</dialog>
+<dialog id="editor"><form id="editor-form">
+<h2 id="editor-title">收藏素材</h2>
+<label class="field">名称 <input name="title" maxlength="120"></label>
+<label class="field">来源链接 <input name="url" type="url" placeholder="https://"></label>
+<label class="field">分类 <select name="kind"><option>风格</option><option>动效</option><option>运镜</option><option>光影</option><option selected>待整理</option></select></label>
+<label class="field">我喜欢它哪里 <textarea name="note" rows="2" maxlength="1500"></textarea></label>
+<label class="field">提示词 <textarea name="prompt" rows="3" maxlength="8000"></textarea></label>
+<label id="drop" class="drop field">选择或拖入样片 <input name="file" type="file" accept="image/png,image/jpeg,image/gif,image/webp,video/mp4"><span id="filename"></span></label>
+<div class="actions"><button class="primary" type="submit">保存素材</button><button class="pill" type="button" data-close>取消</button></div>
+<p class="dialog-status" role="status"></p>
+</form></dialog>
+<dialog id="delete-card-dialog" aria-labelledby="delete-card-title" aria-describedby="delete-card-description">
+<form id="delete-card-form">
+<h2 id="delete-card-title">删除素材卡？</h2>
+<p id="delete-card-description"></p>
+<div class="actions"><button class="pill" type="button" autofocus data-close>取消</button><button class="primary delete-confirm" type="submit">确认删除</button></div>
+<p class="dialog-status" role="status"></p>
+</form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</div></body></html>
+
+
+
+
+
+

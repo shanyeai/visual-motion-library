@@ -1,0 +1,15 @@
+.font-tools { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin-block:8px 16px; }
+.font-tools nav { display:flex; flex-wrap:wrap; }
+.font-tools label { display:flex; align-items:center; gap:8px; color:var(--ink-2); font-size:13px; }
+.font-tools select { max-width:12rem; }
+#cards.font-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%, 270px),1fr)); align-items:start; }
+#cards.font-grid .font-card { padding:0; gap:0; min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:var(--radius); background:white; }
+.font-cover { width:100%; height:auto; display:block; background:#f3efe6; border-bottom:1px solid var(--line); }
+.font-card-body { display:grid; gap:8px; padding:14px; }
+.font-card h2 { margin:0; color:var(--ink); font-size:16px; line-height:1.35; overflow-wrap:anywhere; }
+.font-meta,.font-links { margin:0; color:var(--ink-2); font-size:12px; }
+.font-links { display:flex; align-items:center; flex-wrap:wrap; gap:6px 14px; }
+.font-links a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
+.font-actions .pill { min-height:34px; font-size:12px; padding:5px 10px; }
+.font-actions .font-copy { color:white; background:var(--ink); border-color:var(--ink); }
+.font-actions .font-delete { margin-left:auto; color:var(--ink-2); }

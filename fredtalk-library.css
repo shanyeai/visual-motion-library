@@ -1,0 +1,8 @@
+#types:has(.purpose-row) { display:grid; width:100%; gap:6px; }
+.purpose-row { display:flex; flex-wrap:wrap; gap:5px; min-width:0; }
+.purpose-scenarios button { min-height:32px; font-size:12px; }
+.purpose-row .n { color:inherit; opacity:.65; font-variant-numeric:tabular-nums; }
+.fredtalk-local-cover { background:#eceff4; display:grid; place-items:center; }
+.fredtalk-local-cover > span { width:56%; aspect-ratio:16/9; border-radius:10px; background:#fff; border:1px solid var(--line); }
+.fredtalk-local-cover > span::before { content:""; display:block; margin:14% auto; width:70%; height:48%; border-radius:5px; background:#e3e9f3; }
+#font-typography { margin:2px 0 12px; max-width:800px; }

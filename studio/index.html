@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动效工作台</title>
+<link rel="stylesheet" href="./studio.css?v=bgm-track-1">
+<script type="module" src="./studio.js?v=bgm-track-1"></script>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="/visual-motion-library/?collection=cat-top3" aria-label="返回素材库">← <span>素材库</span></a>
+  <h1>动效工作台</h1>
+  <input id="project" aria-label="项目名称" value="第一条动效短片" maxlength="60">
+  <span id="saved" class="save-state" role="status"></span>
+  <button class="primary" id="export">导出视频 ↗</button>
+</header>
+<main class="layout">
+  <aside class="library" aria-label="组件与素材">
+    <div class="panel-head"><h2>素材</h2></div>
+    <div class="tabs" aria-label="素材分类">
+      <button id="templates" aria-pressed="true">可编辑动效</button>
+      <button id="references" aria-pressed="false">原创样片</button>
+      <button id="bgm" type="button" aria-pressed="false">BGM 库</button>
+    </div>
+    <label class="search" id="search-wrap" hidden><input id="search" type="search" placeholder="搜索片段" aria-label="搜索片段"></label>
+    <div id="assets" class="asset-list"></div>
+  </aside>
+  <section class="center" aria-label="预览和编排">
+    <div class="monitor">
+      <div class="monitor-heading"><h2>预览</h2><span id="current-name"></span></div>
+      <div class="screen"><canvas width="1280" height="720" id="preview" aria-label="视频实时预览"></canvas><div id="preview-editor" aria-label="可拖动的画面图层"></div><div id="loading" hidden>正在加载片段…</div></div>
+      <div class="transport">
+        <button id="restart" aria-label="回到开头" title="回到开头">↶</button>
+        <button id="play" aria-label="播放整片" title="播放整片">▶</button>
+        <span class="time"><span id="clock">00:00.0</span> <span id="length">/ 00:00.0</span></span>
+        <input id="seek" type="range" min="0" max="0" step="0.01" aria-label="播放位置">
+      </div>
+    </div>
+    <div class="story">
+      <div class="board-heading"><h2>镜头画布 <small id="count"></small></h2>
+        <div class="board-tools">
+          <div class="history-actions" role="group" aria-label="编辑历史">
+            <button id="undo" type="button" aria-label="撤销" aria-keyshortcuts="Control+Z Meta+Z" title="撤销 (Ctrl+Z)" disabled>↶</button>
+            <button id="redo" type="button" aria-label="重做" aria-keyshortcuts="Control+Y Control+Shift+Z Meta+Shift+Z" title="重做 (Ctrl+Y / Ctrl+Shift+Z)" disabled>↷</button>
+          </div>
+          <button id="history-toggle" type="button" aria-expanded="false" aria-controls="history-panel">历史</button>
+          <section id="history-panel" aria-labelledby="history-heading" hidden>
+            <div class="history-heading">
+              <h3 id="history-heading">操作历史</h3>
+              <span id="history-position" role="status"></span>
+              <button id="history-close" type="button" aria-label="关闭操作历史">×</button>
+            </div>
+            <ol id="history-list"></ol>
+          </section>
+          <div class="zoom"><button id="minus" aria-label="缩小画布">−</button><output id="scale">100%</output><button id="plus" aria-label="放大画布">+</button><button id="fit">总览</button></div></div>
+      </div>
+      <div class="track-grid" id="track-grid">
+        <div class="track-rail">
+          <span class="track-label ruler-label">时间</span>
+          <span class="track-label shot-label">镜头</span>
+          <div class="track-label caption-label"><span>字幕</span><button id="add-caption" type="button" aria-label="添加字幕" title="在播放线处添加字幕">＋</button></div>
+          <div class="track-label audio-label"><span>音频</span><button id="add-audio" type="button" aria-label="导入音频" title="在播放线处导入音频">＋</button></div>
+        </div>
+        <div id="board" tabindex="0" aria-label="三轨时间轴">
+          <div id="ruler" aria-label="时间刻度"></div>
+          <div id="sequence" class="track-row shot-row"><span id="empty">从素材区添加镜头</span></div>
+          <div id="caption-lane" class="track-row caption-row"></div>
+          <div id="audio-lane" class="track-row audio-row"></div>
+          <div id="playhead" aria-hidden="true"></div>
+        </div>
+      </div>
+      <input id="audio-file" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg,.opus" hidden>
+            <div class="board-footer">
+        <div class="shot-actions" id="shot-actions" hidden aria-label="当前镜头操作">
+          <button id="edit-shot" type="button">编辑</button><button id="prev-shot" type="button">前移</button><button id="next-shot" type="button">后移</button><button id="remove-shot" type="button" class="danger">删除</button>
+        </div>
+        <span id="track-status" role="status"></span>
+        <span class="board-hint">拖片段编排 · 拖空白横移 · 滚轮缩放</span>
+      </div>
+    </div>
+  </section>
+  <aside class="inspector" aria-label="镜头设置">
+    <div class="panel-head"><h2 id="inspector-heading">镜头设置</h2><span id="clip-number"></span></div>
+    <div id="properties"></div>
+  </aside>
+</main>
+<dialog id="render-dialog" aria-labelledby="export-heading">
+  <form method="dialog">
+    <h2 id="export-heading">正在导出视频</h2>
+    <p id="export-status" role="status">导出时请保持这个页面打开。</p>
+    <progress id="export-progress" max="1" value="0"></progress>
+    <div id="export-actions"><button id="cancel-export" type="button">取消</button></div>
+  </form>
+</dialog>
+</body>
+</html>
